@@ -6,6 +6,7 @@ import userRoutes from './src/routes/user.route.js';
 import authRoutes from './src/routes/auth.route.js';
 import postRoutes from './src/routes/post.route.js';
 import commentRoutes from './src/routes/comment.route.js';
+import uploadRoutes from './src/routes/upload.route.js';
 import cookieParser from 'cookie-parser';
 
 dotenv.config();
@@ -101,6 +102,9 @@ app.use('/api/user', connectMiddleware, userRoutes);
 app.use('/api/auth', connectMiddleware, authRoutes);
 app.use('/api/post', connectMiddleware, postRoutes);
 app.use('/api/comment', connectMiddleware, commentRoutes);
+
+app.use('/api/upload', uploadRoutes);
+
 
 // Error handling
 app.use((err, req, res, next) => {
